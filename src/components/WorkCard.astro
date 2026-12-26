@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { CaseVisual, type CaseTheme } from './react/CaseVisual';
+
+interface Props {
+  title: string;
+  summary: string;
+  category: string;
+  year: string;
+  theme: CaseTheme;
+  href: string;
+  class?: string;
+  reveal?: boolean;
+  style?: string;
+}
+
+const { title, summary, category, year, theme, href, class: className, reveal = false, style } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['group relative block overflow-hidden border border-paper/10', className]}
+  data-reveal={reveal ? '' : undefined}
+  style={style}
+>
+  <div class="relative aspect-[16/9] overflow-hidden">
+    <CaseVisual
+      theme={theme}
+      className="h-full w-full transition-transform duration-1000 ease-out group-hover:scale-[1.035]"
+    />
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+    <div class="absolute left-5 top-5">
+      <span class="border border-paper/20 bg-ink/20 px-2.5 py-1 text-[10px] tracking-[0.18em] text-paper/75 backdrop-blur-sm">
+        {category}
+      </span>
+    </div>
+    <span
+      class="absolute right-5 top-5 flex size-9 items-center justify-center border border-paper/20 text-paper/60 transition-all duration-500 group-hover:border-vermilion group-hover:bg-vermilion group-hover:text-paper"
+    >
+      <Icon name="arrow-up-right" class="size-4" />
+    </span>
+    <div class="absolute inset-x-5 bottom-5">
+      <p class="font-mono text-[9px] tracking-[0.22em] text-paper/45">{year}</p>
+      <h3 class="mt-2 font-display text-xl leading-snug text-paper transition-colors group-hover:text-gold-2">
+        {title}
+      </h3>
+      <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-paper/45">{summary}</p>
+    </div>
+  </div>
+</a>

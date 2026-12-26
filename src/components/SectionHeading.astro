@@ -1,0 +1,32 @@
+---
+interface Props {
+  index?: string;
+  eyebrow: string;
+  title: string;
+  description?: string;
+  light?: boolean;
+  class?: string;
+}
+
+const { index, eyebrow, title, description, light = false, class: className } = Astro.props;
+---
+
+<div class={className}>
+  <div class="flex items-center gap-4">
+    {index && <span class:list={['font-mono text-[11px] tracking-[0.2em]', light ? 'text-gold-2' : 'text-vermilion']}>{index}</span>}
+    <span class:list={['h-px w-10', light ? 'bg-paper/25' : 'bg-ink/25']}></span>
+    <span class:list={['font-mono text-[11px] uppercase tracking-[0.35em]', light ? 'text-paper/45' : 'text-stone']}>{eyebrow}</span>
+  </div>
+  <h2
+    class:list={[
+      'mt-6 font-display text-[clamp(2.1rem,4.2vw,3.6rem)] leading-[1.18] tracking-[0.04em]',
+      light ? 'text-paper' : 'text-ink',
+    ]}
+    set:html={title}
+  />
+  {description && (
+    <p class:list={['mt-6 max-w-2xl text-[15px] leading-[1.95]', light ? 'text-paper/55' : 'text-stone']}>
+      {description}
+    </p>
+  )}
+</div>

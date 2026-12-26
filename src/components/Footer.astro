@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+import InkMountains from './InkMountains.astro';
+import { NAV, SERVICE_NAV, SITE } from '@/lib/site';
+---
+
+<footer class="relative overflow-hidden bg-ink text-paper">
+  <div class="pointer-events-none absolute -right-6 bottom-0 select-none font-display text-[20rem] leading-none text-paper/[0.025]">章</div>
+  <InkMountains class="absolute inset-x-0 bottom-0 h-64 w-full text-paper/40 opacity-30" />
+
+  <div class="container-page relative pb-10 pt-20 md:pt-24">
+    <div class="grid gap-16 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="flex items-center gap-4">
+          <span class="seal">九</span>
+          <div>
+            <p class="font-display text-2xl tracking-[0.2em]">九天华章</p>
+            <p class="mt-1 font-mono text-[9px] tracking-[0.35em] text-paper/40">JIUTIAN HUAZHANG</p>
+          </div>
+        </div>
+        <p class="mt-8 max-w-xs text-sm leading-loose text-paper/55">
+          技术为笔，文化为墨。<br />
+          于数字时代，谱写创新华章。
+        </p>
+        <div class="mt-10 space-y-3 text-sm text-paper/60">
+          <p class="flex items-center gap-3">
+            <Icon name="map-pin" class="size-4 text-gold-2" />
+            {SITE.address}
+          </p>
+          <p class="flex items-center gap-3">
+            <Icon name="mail" class="size-4 text-gold-2" />
+            <a href={`mailto:${SITE.email}`} class="transition-colors hover:text-paper">{SITE.email}</a>
+          </p>
+          <p class="flex items-center gap-3">
+            <Icon name="message-circle" class="size-4 text-gold-2" />
+            微信：{SITE.wechat}
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-10 sm:grid-cols-3 lg:col-span-7">
+        <div>
+          <h4 class="font-display text-sm tracking-[0.24em] text-paper/80">导航</h4>
+          <ul class="mt-6 space-y-3 text-sm text-paper/50">
+            {
+              NAV.map((item) => (
+                <li>
+                  <a href={item.href} class="transition-colors hover:text-paper">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-sm tracking-[0.24em] text-paper/80">业务</h4>
+          <ul class="mt-6 space-y-3 text-sm text-paper/50">
+            {
+              SERVICE_NAV.map((item) => (
+                <li>
+                  <a href={item.href} class="transition-colors hover:text-paper">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href="/projects" class="transition-colors hover:text-paper">
+                项目案例
+              </a>
+            </li>
+            <li>
+              <a href="/insights" class="transition-colors hover:text-paper">
+                行业洞察
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-sm tracking-[0.24em] text-paper/80">联络</h4>
+          <p class="mt-6 text-sm leading-loose text-paper/50">
+            工作日 10:00 — 18:00
+            <br />
+            北京 · 顺义
+          </p>
+          <a href="/contact" class="mt-6 inline-flex items-center gap-2 border border-paper/20 px-4 py-2 text-xs tracking-[0.18em] transition-colors hover:border-paper hover:text-paper">
+            合作洽谈
+            <Icon name="arrow-up-right" class="size-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-20 flex flex-col gap-4 border-t border-paper/10 pt-8 text-[11px] tracking-[0.08em] text-paper/35 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 九天华章科技有限公司. 保留所有权利.</p>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-paper/70">
+        {SITE.icp}
+      </a>
+    </div>
+  </div>
+</footer>

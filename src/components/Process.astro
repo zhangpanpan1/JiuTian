@@ -1,0 +1,57 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { PROCESS_STEPS } from '@/lib/services';
+
+interface Props {
+  light?: boolean;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+}
+
+const { light = false, eyebrow, title, description } = Astro.props;
+---
+
+<div>
+  {(title || eyebrow) && (
+    <SectionHeading
+      index="05"
+      eyebrow={eyebrow ?? 'HOW WE WORK'}
+      title={title ?? '五步，走完一次可靠的交付'}
+      description={description ?? '标准化的开发流程，让每一个环节都有据可依，让每一次交付都可被验证。'}
+      light={light}
+    />
+  )}
+  <ol
+    class:list={[
+      'mt-14 grid border-t md:grid-cols-5',
+      light ? 'border-paper/15' : 'border-ink/15',
+    ]}
+  >
+    {PROCESS_STEPS.map((step, index) => (
+      <li
+        class:list={[
+          'relative pb-10 pt-8 md:pr-6',
+          index < PROCESS_STEPS.length - 1 && 'border-b md:border-b-0 md:border-r',
+          light ? 'border-paper/10' : 'border-ink/10',
+        ]}
+      >
+        <span class="absolute left-0 top-0 size-2 -translate-y-1/2 rounded-full bg-vermilion"></span>
+        <div class="flex items-baseline gap-3">
+          <span class:list={['font-mono text-[10px] tracking-[0.2em]', light ? 'text-gold-2' : 'text-vermilion']}>
+            0{index + 1}
+          </span>
+          <span class:list={['font-mono text-[9px] tracking-[0.22em]', light ? 'text-paper/35' : 'text-stone/60']}>
+            {step.en}
+          </span>
+        </div>
+        <h3 class:list={['mt-4 font-display text-xl tracking-wide', light ? 'text-paper' : 'text-ink']}>
+          {step.title}
+        </h3>
+        <p class:list={['mt-3 pr-4 text-sm leading-relaxed', light ? 'text-paper/50' : 'text-stone']}>
+          {step.description}
+        </p>
+      </li>
+    ))}
+  </ol>
+</div>

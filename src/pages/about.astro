@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import Seal from '../components/Seal.astro';
+import CTA from '../components/CTA.astro';
+import { VALUES } from '../lib/services';
+
+const chapters = [
+  {
+    id: 'origin',
+    char: '初',
+    index: 'CHAPTER 01',
+    en: 'WHY WE BEGAN',
+    title: '初心·章',
+    paragraphs: [
+      '在数字化浪潮席卷全球的今天，我们深信技术的力量应当与人文关怀相融合。九天华章的诞生，源于一个简单而坚定的信念：将中华五千年文化智慧与现代科技创新完美结合。',
+      '我们相信，真正优秀的技术产品不仅要具备强大的功能性，更要承载深厚的文化内涵。每一个代码背后，都蕴含着对传统文化的敬意；每一次创新，都是对文明传承的贡献。',
+      '从创立之初，我们就立志成为连接过去与未来的桥梁，让古老的文化在数字时代焕发新的生机。',
+    ],
+  },
+  {
+    id: 'quest',
+    char: '求',
+    index: 'CHAPTER 02',
+    en: 'THE PURSUIT',
+    title: '求索·章',
+    paragraphs: [
+      '技术的道路永无止境，我们始终保持谦逊的学习态度和永不停息的探索精神。在人工智能、大数据、云计算等前沿领域，我们不断突破技术边界。',
+      '我们相信，真正的创新来自于对用户需求的深度理解和对技术趋势的敏锐洞察。每一个项目都是一次新的探索，每一个挑战都是成长的机会。',
+      '从最初的几人团队到如今的专业化公司，从简单的网站开发到复杂的企业级解决方案，我们的每一步都凝聚着对技术的热爱和对品质的执着追求。',
+    ],
+  },
+  {
+    id: 'team',
+    char: '团',
+    index: 'CHAPTER 03',
+    en: 'THE PEOPLE',
+    title: '团队·章',
+    paragraphs: [
+      '我们的团队汇聚了来自顶尖高校和科技公司的精英人才，拥有丰富的行业经验和深厚的技术功底。每一位成员都是各自领域的专家。',
+      '我们倡导开放、协作、创新的团队文化，鼓励每一位成员发挥创造力，挑战自我极限。在这里，技术与人文相得益彰，理性与感性完美融合。',
+      '团队的多元背景为我们带来了更广阔的视野和更丰富的创新思路，使我们能够为客户提供更加全面和专业的服务。',
+    ],
+  },
+];
+
+const timeline = [
+  { year: '2021', title: '团队组建', desc: '核心成员相遇，开始为文旅、金融与教育客户提供数字化服务。' },
+  { year: '2023', title: '行业深耕', desc: '项目经验覆盖智慧文旅、金融科技、智慧教育等领域，形成稳定的交付方法。' },
+  { year: '2025', title: '公司成立', desc: '九天华章正式成立，确立“技术为笔，文化为墨”的品牌理念。' },
+  { year: '2026+', title: '展望未来', desc: '持续深耕文化科技融合，拓展智慧农业等新场景与国际市场。' },
+];
+
+const capabilities = [
+  { title: '产品与设计', en: 'PRODUCT & DESIGN', desc: '从业务目标出发，定义产品结构与体验细节。' },
+  { title: '前端工程', en: 'FRONTEND ENGINEERING', desc: '以现代框架构建高性能、可维护的界面。' },
+  { title: '后端与数据', en: 'BACKEND & DATA', desc: '稳定的系统架构、清晰的数据模型与可观测性。' },
+  { title: '人工智能', en: 'AI ENGINEERING', desc: '把识别、生成与检索能力嵌入真实业务流程。' },
+];
+---
+
+<BaseLayout
+  title="关于我们"
+  description="九天华章以“技术为笔，文化为墨”为理念，汇聚产品、设计、工程与人工智能人才，陪伴客户完成数字化落地。"
+>
+  <PageHero
+    eyebrow="ABOUT US / 关于我们"
+    title="以代码为笔，<br />书写这个时代的华章。"
+    description="九天华章成立于北京，是一家融合东方审美与现代软件工程的数字产品与技术公司。我们相信，技术不仅可以解决问题，也可以传递温度与文化。"
+  />
+
+  <!-- Chapters -->
+  <section class="relative py-10 md:py-14">
+    <div class="container-page">
+      {
+        chapters.map((chapter) => (
+          <article id={chapter.id} class="grid gap-8 border-t border-ink/10 py-20 lg:grid-cols-12 lg:gap-12 md:py-28">
+            <div class="lg:col-span-2">
+              <span class="font-display text-[6rem] leading-none text-vermilion/15 transition-colors duration-500 hover:text-vermilion/35 md:text-[7rem]">
+                {chapter.char}
+              </span>
+            </div>
+            <div class="lg:col-span-4">
+              <p class="font-mono text-[10px] tracking-[0.3em] text-stone/60">{chapter.index}</p>
+              <h2 class="mt-4 font-display text-4xl tracking-wide">{chapter.title}</h2>
+              <p class="mt-4 font-mono text-[9px] tracking-[0.22em] text-stone/50">{chapter.en}</p>
+            </div>
+            <div class="space-y-5 lg:col-span-6">
+              {chapter.paragraphs.map((paragraph) => (
+                <p class="text-[15px] leading-[2] text-stone">{paragraph}</p>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="relative overflow-hidden bg-paper-2 py-24 md:py-32">
+    <div class="container-page">
+      <SectionHeading
+        index="04"
+        eyebrow="MILESTONES / 发展历程"
+        title="从初创到成长，<br />每一步都算数。"
+        description="没有一蹴而就的华章。我们把每一次交付、每一次复盘，都当作下一笔的起势。"
+      />
+      <div class="relative mt-16">
+        <div class="absolute inset-x-0 top-0 hidden h-px bg-ink/20 md:block"></div>
+        <div class="grid gap-12 md:grid-cols-4 md:gap-8">
+          {
+            timeline.map((item, index) => (
+              <div class="relative" data-reveal style={`--reveal-delay: ${index * 100}ms`}>
+                <span class="absolute -top-1 left-0 hidden size-2 -translate-y-1/2 rounded-full bg-vermilion md:block" />
+                <p class="font-display text-4xl text-ink/70">{item.year}</p>
+                <div class="mt-5 h-px w-10 bg-vermilion"></div>
+                <h3 class="mt-5 font-display text-xl">{item.title}</h3>
+                <p class="mt-3 text-sm leading-loose text-stone">{item.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="relative py-24 md:py-32">
+    <div class="container-page">
+      <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          index="05"
+          eyebrow="VALUES / 企业价值观"
+          title="指导我们前行的<br />核心理念。"
+        />
+        <p class="max-w-sm text-sm leading-loose text-stone md:pb-2">
+          价值观不是墙上的标语，而是每一次选择时，我们愿意坚持的东西。
+        </p>
+      </div>
+      <div class="mt-16 grid gap-px overflow-hidden border border-ink/15 bg-ink/15 sm:grid-cols-2">
+        {
+          VALUES.map((value, index) => (
+            <div class="group bg-paper p-8 md:p-10" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+              <div class="flex items-start justify-between">
+                <span class="flex size-14 items-center justify-center rounded-full border border-vermilion/30 font-display text-2xl text-vermilion">
+                  {value.char}
+                </span>
+                <span class="font-mono text-[10px] tracking-[0.2em] text-stone/50">0{index + 1}</span>
+              </div>
+              <h3 class="mt-8 font-display text-2xl">{value.title}</h3>
+              <p class="mt-3 text-sm leading-loose text-ink/60">{value.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="relative overflow-hidden bg-ink py-24 text-paper md:py-32">
+    <div class="paper-grid absolute inset-0 opacity-[0.05]"></div>
+    <div class="container-page relative">
+      <div class="grid gap-14 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <SectionHeading light index="06" eyebrow="THE TEAM / 团队" title="一群认真做事的人，<br />一种从容做事的方式。" />
+          <blockquote class="mt-10 border-l-2 border-vermilion pl-6 font-display text-xl leading-relaxed text-paper/75">
+            在这里，技术与人文相得益彰，理性与感性完美融合。
+          </blockquote>
+          <div class="mt-10 flex items-center gap-5">
+            <Seal text="九天" size="sm" />
+            <p class="text-xs leading-loose text-paper/50">
+              开放 · 协作 · 创新
+              <br />
+              每一位成员都是各自领域的专家
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="grid gap-px border border-paper/15 bg-paper/15 sm:grid-cols-2">
+            {
+              capabilities.map((capability, index) => (
+                <div class="group bg-ink p-7 md:p-8" data-reveal style={`--reveal-delay: ${index * 90}ms`}>
+                  <div class="flex items-start justify-between">
+                    <span class="font-mono text-[10px] tracking-[0.2em] text-gold-2">0{index + 1}</span>
+                    <Icon name="plus" class="size-4 text-paper/30 transition-colors group-hover:text-vermilion" />
+                  </div>
+                  <h3 class="mt-8 font-display text-xl">{capability.title}</h3>
+                  <p class="mt-2 font-mono text-[9px] tracking-[0.18em] text-paper/35">{capability.en}</p>
+                  <p class="mt-4 text-sm leading-loose text-paper/50">{capability.desc}</p>
+                </div>
+              ))
+            }
+          </div>
+          <div class="mt-8 flex flex-col gap-4 border border-paper/15 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-sm text-paper/60">如果你也相信技术可以有温度，欢迎与我们同行。</p>
+            <a href="/contact" class="group inline-flex items-center gap-2 text-xs tracking-[0.18em] text-gold-2">
+              加入我们
+              <Icon name="arrow-up-right" class="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

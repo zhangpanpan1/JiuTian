@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="页面未找到" description="你访问的页面不存在或已被移动。" noindex>
+  <section class="relative flex min-h-[78vh] items-center overflow-hidden py-32">
+    <div class="paper-grid absolute inset-0 opacity-70"></div>
+    <div class="container-page relative">
+      <p class="font-mono text-[11px] tracking-[0.35em] text-vermilion">404 / NOT FOUND</p>
+      <h1 class="mt-8 font-display text-[clamp(2.8rem,6vw,5.4rem)] leading-[1.16]">
+        这一页，<br />尚未落笔。
+      </h1>
+      <p class="mt-8 max-w-md text-[15px] leading-[2] text-stone">
+        你访问的页面可能已被移动、删除，或从未存在。让我们回到熟悉的篇章，重新开始。
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="/" class="btn btn-ink group">
+          返回首页
+          <Icon name="arrow-right" class="size-4 transition-transform duration-500 group-hover:translate-x-1" />
+        </a>
+        <a href="/projects" class="btn btn-line">查看案例</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,90 @@
+---
+import { SEO } from 'astro-seo';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ScrollProgress } from '../components/react/ScrollProgress';
+import { SITE } from '../lib/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  headerTone?: 'light' | 'dark';
+}
+
+const { title, description = SITE.description, image = '/og.jpg', noindex = false, headerTone = 'light' } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, SITE.url);
+const ogImage = new URL(image, SITE.url);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <SEO
+      title={title}
+      titleTemplate="%s · 九天华章"
+      titleDefault={`${SITE.name} · ${SITE.tagline}`}
+      description={description}
+      canonical={canonical}
+      noindex={noindex}
+      openGraph={{
+        basic: {
+          title: pageTitle,
+          type: 'website',
+          image: ogImage.toString(),
+          url: canonical.toString(),
+        },
+        optional: {
+          description,
+          siteName: SITE.name,
+          locale: 'zh_CN',
+        },
+        image: {
+          url: ogImage.toString(),
+          type: 'image/jpeg',
+          width: 1200,
+          height: 630,
+          alt: `${SITE.name} · ${SITE.tagline}`,
+        },
+      }}
+      twitter={{
+        card: 'summary_large_image',
+        title: pageTitle,
+        description,
+        image: ogImage.toString(),
+        imageAlt: `${SITE.name} · ${SITE.tagline}`,
+      }}
+      extend={{
+        link: [
+          { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+          { rel: 'apple-touch-icon', href: '/favicon.svg' },
+        ],
+        meta: [
+          { name: 'theme-color', content: '#f5f0e6' },
+          { name: 'keywords', content: '九天华章, 软件开发, 数字化转型, 智慧文旅, 金融科技, 智慧教育, 智慧农业, Astro' },
+        ],
+      }}
+    />
+    <ScrollProgress client:load />
+    <slot name="head" />
+  </head>
+  <body class={headerTone === 'dark' ? 'header-dark' : ''}>
+    <a href="#main" class="skip-link">跳至主要内容</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '@/scripts/reveal';
+    </script>
+  </body>
+</html>
+
+

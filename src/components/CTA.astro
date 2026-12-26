@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import InkMountains from './InkMountains.astro';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  label?: string;
+  href?: string;
+}
+
+const {
+  eyebrow = 'START A PROJECT',
+  title = '让我们，<br />共谱新章。',
+  description = '从一个产品构想到一套完整系统，期待与你同行。告诉我们你的想法，我们一起把它变成现实。',
+  label = '与我们聊聊',
+  href = '/contact',
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-ink text-paper">
+  <div class="absolute inset-0 paper-grid opacity-[0.06]"></div>
+  <InkMountains class="absolute inset-x-0 bottom-0 h-72 w-full text-paper/50 opacity-25" />
+  <div class="container-page relative py-24 md:py-32">
+    <div class="grid items-end gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <div class="flex items-center gap-4">
+          <span class="h-px w-12 bg-vermilion"></span>
+          <span class="font-mono text-[11px] tracking-[0.35em] text-paper/45">{eyebrow}</span>
+        </div>
+        <h2 class="mt-7 font-display text-[clamp(2.6rem,6vw,5.2rem)] leading-[1.15] tracking-[0.04em]" set:html={title} />
+      </div>
+      <div class="lg:col-span-4">
+        <p class="text-sm leading-loose text-paper/55">{description}</p>
+        <div class="mt-9 flex flex-col items-start gap-5">
+          <a href={href} class="btn btn-paper group">
+            {label}
+            <Icon name="arrow-up-right" class="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+          <a href={`mailto:${SITE.email}`} class="font-mono text-[11px] tracking-[0.16em] text-paper/45 transition-colors hover:text-gold-2">
+            {SITE.email}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

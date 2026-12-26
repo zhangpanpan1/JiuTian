@@ -1,0 +1,32 @@
+---
+interface Props {
+  class?: string;
+  style?: string;
+}
+const { class: className, style } = Astro.props;
+---
+
+<svg
+  class={className}
+  style={style}
+  viewBox="0 0 1440 360"
+  preserveAspectRatio="xMidYMax slice"
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    d="M0 360V270C90 250 150 290 225 275C300 260 345 205 420 218C495 231 540 285 620 278C700 271 735 210 815 198C895 186 930 245 1015 240C1100 235 1135 185 1215 192C1295 199 1345 250 1440 238V360H0Z"
+    fill="currentColor"
+    opacity="0.08"
+  ></path>
+  <path
+    d="M0 360V300C110 282 165 320 250 306C335 292 380 250 465 260C550 270 585 315 665 308C745 301 785 255 870 246C955 237 1000 280 1080 274C1160 268 1205 230 1285 238C1365 246 1395 280 1440 274V360H0Z"
+    fill="currentColor"
+    opacity="0.12"
+  ></path>
+  <path
+    d="M0 360V332C120 320 200 342 290 332C380 322 430 295 520 300C610 305 660 332 750 326C840 320 880 292 970 294C1060 296 1105 322 1195 316C1285 310 1350 330 1440 322V360H0Z"
+    fill="currentColor"
+    opacity="0.2"
+  ></path>
+</svg>

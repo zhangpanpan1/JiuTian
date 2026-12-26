@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import CTA from '../../components/CTA.astro';
+import { ProjectExplorer, type ExplorerProject } from '../../components/react/ProjectExplorer';
+
+const entries = await getCollection('projects');
+const projects: ExplorerProject[] = entries
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year.localeCompare(a.data.year))
+  .map((entry) => ({
+    id: entry.id,
+    title: entry.data.title,
+    category: entry.data.category,
+    categoryKey: entry.data.categoryKey,
+    year: entry.data.year,
+    summary: entry.data.summary,
+    theme: entry.data.theme,
+    tech: entry.data.tech,
+    featured: entry.data.featured,
+  }));
+
+const industries = new Set(entries.map((entry) => entry.data.categoryKey)).size;
+
+const methods = [
+  {
+    title: '业务真实落地',
+    en: 'REAL IMPACT',
+    desc: '不以炫技为目标，先确认系统真正解决谁的问题、在什么场景下被使用。',
+  },
+  {
+    title: '体验经得起审视',
+    en: 'CONSIDERED CRAFT',
+    desc: '从信息结构到微交互，克制地打磨每一处细节，让美与好用同时成立。',
+  },
+  {
+    title: '工程可持续生长',
+    en: 'SUSTAINABLE CODE',
+    desc: '清晰的架构、完整的文档与可观测性，让系统在上线之后依然能够从容演进。',
+  },
+];
+---
+
+<BaseLayout
+  title="项目案例"
+  description="九天华章的项目案例，覆盖智慧文旅、金融科技、智慧教育与智慧农业，包括全国中药材智慧植保综合服务平台。"
+>
+  <PageHero
+    eyebrow="SELECTED WORK / 项目案例"
+    title="以项目，<br />见真章。"
+    description="每一个项目都是我们技术与创意的呈现，见证数字化转型带来的无限可能。从第一行代码到最终交付，我们认真对待每一个细节。"
+  />
+
+  <section class="relative overflow-hidden bg-ink py-24 text-paper md:py-32">
+    <div class="paper-grid absolute inset-0 opacity-[0.05]"></div>
+    <div class="container-page relative">
+      <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          light
+          eyebrow="ALL PROJECTS"
+          title="全部案例"
+          description={`目前收录 ${projects.length} 个代表性项目，覆盖 ${industries} 个行业场景。`}
+        />
+        <div class="flex gap-8">
+          <div>
+            <p class="font-display text-3xl text-paper">{String(projects.length).padStart(2, '0')}</p>
+            <p class="mt-1 text-[10px] tracking-[0.2em] text-paper/40">PROJECTS</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl text-paper">{String(industries).padStart(2, '0')}</p>
+            <p class="mt-1 text-[10px] tracking-[0.2em] text-paper/40">INDUSTRIES</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12">
+        <ProjectExplorer client:load projects={projects} />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-ink/10 py-24 md:py-32">
+    <div class="container-page">
+      <SectionHeading index="02" eyebrow="OUR STANDARD" title="我们如何定义<br />一个好项目。" />
+      <div class="mt-16 grid gap-px border border-ink/15 bg-ink/15 md:grid-cols-3">
+        {
+          methods.map((method, index) => (
+            <div class="bg-paper p-8 md:p-10" data-reveal style={`--reveal-delay: ${index * 100}ms`}>
+              <span class="font-mono text-[10px] tracking-[0.2em] text-vermilion">0{index + 1}</span>
+              <p class="mt-6 font-mono text-[9px] tracking-[0.2em] text-stone/50">{method.en}</p>
+              <h3 class="mt-2 font-display text-2xl">{method.title}</h3>
+              <p class="mt-4 text-sm leading-loose text-stone">{method.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="有一个项目，<br />想听听我们的想法？"
+    description="把背景、目标与时间告诉我们，我们会认真回复每一封来意。"
+  />
+</BaseLayout>

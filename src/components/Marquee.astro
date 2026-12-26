@@ -1,0 +1,28 @@
+---
+const items = [
+  ['客户定制', 'CUSTOM DEVELOPMENT'],
+  ['自研产品', 'PRODUCT INNOVATION'],
+  ['技术咨询', 'CONSULTING'],
+  ['智慧文旅', 'CULTURAL TOURISM'],
+  ['金融科技', 'FINTECH'],
+  ['智慧教育', 'EDUCATION'],
+  ['智慧农业', 'SMART AGRICULTURE'],
+  ['东方美学', 'ORIENTAL AESTHETICS'],
+];
+---
+
+<div class="marquee border-y border-ink/15 bg-paper-2/60 py-5">
+  <div class="marquee__track">
+    {[0, 1].map(() => (
+      <div class="flex shrink-0 items-center">
+        {items.map(([cn, en]) => (
+          <span class="flex items-center gap-6 pr-6">
+            <span class="font-display text-sm tracking-[0.18em] text-ink/75">{cn}</span>
+            <span class="font-mono text-[9px] tracking-[0.25em] text-stone/60">{en}</span>
+            <span class="size-1 rotate-45 bg-vermilion"></span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

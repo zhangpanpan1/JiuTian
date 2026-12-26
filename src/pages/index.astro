@@ -1,0 +1,445 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Marquee from '../components/Marquee.astro';
+import Icon from '../components/Icon.astro';
+import Seal from '../components/Seal.astro';
+import InkMountains from '../components/InkMountains.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Process from '../components/Process.astro';
+import CTA from '../components/CTA.astro';
+import { HeroField } from '../components/react/HeroField';
+import { CaseVisual } from '../components/react/CaseVisual';
+import { SITE } from '../lib/site';
+
+const projects = await getCollection('projects');
+const byId = (id: string) => projects.find((project) => project.id === id)!;
+const featured = projects.find((project) => project.data.featured) ?? byId('smart-phytoprotection');
+const culture = byId('museum-digital');
+const finance = byId('bank-risk');
+const education = byId('university-lms');
+const wallet = byId('digital-wallet');
+
+const coreServices = [
+  {
+    key: 'custom',
+    num: '壹',
+    en: 'CUSTOM BUILD',
+    title: '客户项目定制',
+    desc: '深度理解企业需求，提供从咨询、设计到开发、运维的全流程定制化软件解决方案，助力企业数字化转型升级。',
+    bullets: ['全流程定制交付', '敏捷开发与持续迭代', '长期运维与技术支持'],
+  },
+  {
+    key: 'products',
+    num: '贰',
+    en: 'PRODUCT INNOVATION',
+    title: '自研产品创新',
+    desc: '基于前沿技术栈自主研发创新产品，探索人工智能、大数据、云计算等领域的无限可能，引领行业发展。',
+    bullets: ['AI 与数据智能', '云原生产品架构', '从 0 到 1 的产品化'],
+  },
+  {
+    key: 'consulting',
+    num: '叁',
+    en: 'CONSULTING',
+    title: '技术咨询服务',
+    desc: '凭借深厚的技术积累和丰富的行业经验，为企业提供专业的技术咨询、架构设计和战略规划服务。',
+    bullets: ['技术架构与选型', '数字化转型规划', '组织与流程适配'],
+  },
+];
+
+const principles = [
+  { title: '克制', en: 'RESTRAINT', desc: '少即是多。以留白与秩序，为内容让路。' },
+  { title: '精致', en: 'CRAFT', desc: '于毫厘之间打磨，让细节经得起凝视。' },
+  { title: '韵律', en: 'RHYTHM', desc: '如行云流水，让浏览成为一次从容的呼吸。' },
+];
+
+const chapters = [
+  { key: 'origin', char: '初', title: '初心·章', desc: '将中华五千年文化智慧与现代科技创新结合，让古老的文化在数字时代焕发新的生机。' },
+  { key: 'quest', char: '求', title: '求索·章', desc: '在人工智能、大数据、云计算等前沿领域不断突破技术边界，每一个项目都是一次新的探索。' },
+  { key: 'team', char: '团', title: '团队·章', desc: '汇聚来自顶尖高校和科技公司的精英人才，以开放、协作、创新的文化，让技术与人文相得益彰。' },
+];
+---
+
+<BaseLayout
+  title="首页"
+  description={SITE.description}
+>
+  <!-- Hero -->
+  <section class="relative flex min-h-[92svh] items-center overflow-hidden pb-24 pt-32 md:pb-28 md:pt-40">
+    <div class="paper-grid absolute inset-0 opacity-80"></div>
+
+    <div class="absolute right-[-10%] top-1/2 h-[72vmin] w-[72vmin] -translate-y-1/2 rounded-full border border-ink/[0.07]"></div>
+    <div class="absolute right-[-3%] top-1/2 h-[48vmin] w-[48vmin] -translate-y-1/2 rounded-full border border-ink/[0.05]"></div>
+    <div class="absolute right-[6%] top-1/2 h-[28vmin] w-[28vmin] -translate-y-1/2 rounded-full border border-ink/[0.04]"></div>
+
+    <div class="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
+      <div
+        class="absolute inset-0"
+        style="-webkit-mask-image: radial-gradient(ellipse 70% 70% at 60% 50%, black 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 70% at 60% 50%, black 20%, transparent 75%);"
+      >
+        <HeroField client:media="(min-width: 1024px)" />
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute right-[-1rem] top-1/2 hidden -translate-y-1/2 select-none font-display text-[34vw] leading-none text-outline lg:block">
+      章
+    </div>
+
+    <InkMountains class="absolute inset-x-0 bottom-0 h-[19rem] w-full text-ink opacity-40 md:h-[24rem]" style="mask-image: linear-gradient(to bottom, transparent, black 55%); -webkit-mask-image: linear-gradient(to bottom, transparent, black 55%);" />
+
+    <div class="container-page relative z-10">
+      <div class="grid items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-4" data-reveal>
+            <span class="seal seal--sm">九</span>
+            <span class="font-mono text-[11px] tracking-[0.3em] text-stone/80">
+              北京 · 数字产品与技术 · EST. {SITE.founded}
+            </span>
+          </div>
+
+          <h1
+            class="mt-9 font-display text-[clamp(2.8rem,7.6vw,7.2rem)] leading-[1.08] tracking-[0.03em]"
+            data-reveal
+            style="--reveal-delay: 120ms"
+          >
+            <span class="block">于数字时代</span>
+            <span class="mt-2 block whitespace-nowrap">
+              谱写<span class="relative mx-2 text-vermilion">创新</span>华章
+            </span>
+          </h1>
+
+          <p
+            class="mt-9 max-w-xl text-[17px] leading-[1.95] text-stone"
+            data-reveal
+            style="--reveal-delay: 220ms"
+          >
+            技术为笔，文化为墨。我们以现代软件工程为骨、东方审美为魂，为企业和机构打造有温度、有质感的数字化产品。
+          </p>
+
+          <div class="mt-11 flex flex-wrap items-center gap-4" data-reveal style="--reveal-delay: 320ms">
+            <a href="/services" class="btn btn-ink group">
+              探索业务
+              <Icon name="arrow-right" class="size-4 transition-transform duration-500 group-hover:translate-x-1" />
+            </a>
+            <a href="/projects" class="btn btn-line group">
+              查看案例
+              <Icon name="arrow-up-right" class="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </div>
+
+        <div class="hidden lg:col-span-4 lg:flex lg:justify-end">
+          <div class="writing-vertical flex items-center gap-7 text-[11px] tracking-[0.5em] text-stone" data-reveal>
+            <span>技术为笔</span>
+            <span class="size-1.5 rounded-full bg-vermilion"></span>
+            <span>文化为墨</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-20 flex items-end justify-between border-t border-ink/15 pt-6" data-reveal>
+        <div class="flex items-center gap-4 text-[10px] tracking-[0.22em] text-stone/80">
+          <span class="size-1.5 animate-pulse rounded-full bg-vermilion"></span>
+          向下探索
+          <Icon name="arrow-down" class="size-3.5" />
+        </div>
+        <div class="hidden items-end gap-10 sm:flex">
+          <div>
+            <p class="font-display text-2xl leading-none">03</p>
+            <p class="mt-2 text-[9px] tracking-[0.2em] text-stone">核心业务</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl leading-none">05</p>
+            <p class="mt-2 text-[9px] tracking-[0.2em] text-stone">行业场景</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl leading-none">05</p>
+            <p class="mt-2 text-[9px] tracking-[0.2em] text-stone">交付流程</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Marquee />
+
+  <!-- Intro -->
+  <section class="relative py-28 md:py-36">
+    <div class="container-page grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-4" data-reveal>
+        <SectionHeading index="01" eyebrow="ABOUT / 关于" title="让技术有温度，<br />让文化有新生。" />
+      </div>
+      <div class="lg:col-span-7 lg:col-start-6">
+        <p class="text-[17px] leading-[2] text-ink/80" data-reveal>
+          九天华章成立于北京，专注企业级软件定制、自研产品与技术咨询服务。我们相信，真正优秀的数字产品，应当同时经得起工程的检验与时间的审美。
+        </p>
+        <p class="mt-6 text-[15px] leading-[2] text-stone" data-reveal style="--reveal-delay: 120ms">
+          从智慧文旅到金融科技，从在线教育到中药材智慧植保，我们始终以克制的设计、扎实的工程与从容的节奏，陪伴客户完成一次次数字化落地。
+        </p>
+        <div class="mt-10 flex items-center gap-6" data-reveal style="--reveal-delay: 200ms">
+          <a href="/about" class="group inline-flex items-center gap-3 text-sm tracking-[0.12em] text-ink">
+            了解九天
+            <span class="h-px w-8 bg-ink/30 transition-all duration-500 group-hover:w-12 group-hover:bg-vermilion"></span>
+          </a>
+          <Seal text="九天" size="sm" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core business -->
+  <section id="services" class="relative border-t border-ink/10 py-28 md:py-36">
+    <div class="container-page">
+      <SectionHeading
+        index="02"
+        eyebrow="WHAT WE DO"
+        title="三项核心业务，<br />一条完整的数字化路径。"
+        description="从咨询规划到产品落地，从自研产品到长期运维，我们以清晰的分工与协作，陪伴客户走完数字化的每一步。"
+      />
+
+      <div class="mt-16 grid border-t border-ink/15 md:grid-cols-3">
+        {
+          coreServices.map((service, index) => (
+            <article
+              class="group relative border-b border-ink/10 py-10 md:border-b-0 md:border-r md:px-10 md:py-14 md:first:pl-0 md:last:border-r-0"
+              data-reveal
+              style={`--reveal-delay: ${index * 100}ms`}
+            >
+              <div class="flex items-start justify-between">
+                <span class="font-display text-5xl leading-none text-ink/15 transition-colors duration-500 group-hover:text-vermilion/30">
+                  {service.num}
+                </span>
+                <span class="font-mono text-[9px] tracking-[0.24em] text-stone/60">{service.en}</span>
+              </div>
+              <h3 class="mt-8 font-display text-2xl tracking-wide">{service.title}</h3>
+              <p class="mt-4 text-sm leading-loose text-stone">{service.desc}</p>
+              <ul class="mt-8 space-y-2.5 text-sm text-ink/65">
+                {service.bullets.map((bullet) => (
+                  <li class="flex items-center gap-3">
+                    <span class="size-1 rounded-full bg-vermilion" />
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`/services#${service.key}`}
+                class="mt-10 inline-flex items-center gap-2 text-xs tracking-[0.18em] text-ink/60 transition-colors duration-300 group-hover:text-vermilion"
+              >
+                了解服务
+                <Icon name="arrow-right" class="size-3.5" />
+              </a>
+              <span class="absolute bottom-0 left-0 h-px w-0 bg-vermilion transition-all duration-700 group-hover:w-full" />
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifesto -->
+  <section class="relative overflow-hidden bg-paper-2 py-28 md:py-36">
+    <div class="absolute left-0 top-0 hidden h-full w-px bg-ink/10 lg:block"></div>
+    <div class="container-page grid gap-14 lg:grid-cols-12">
+      <div class="hidden lg:col-span-3 lg:block">
+        <div class="writing-vertical flex items-center gap-6 text-[11px] tracking-[0.45em] text-stone">
+          <span>设计理念</span>
+          <span class="size-1.5 rounded-full bg-vermilion"></span>
+          <span>DESIGN PHILOSOPHY</span>
+        </div>
+        <Seal text="墨" class="mt-12" />
+      </div>
+      <div class="lg:col-span-9">
+        <p class="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.28] tracking-[0.04em]" data-reveal>
+          技术为笔，<br />文化为墨。
+        </p>
+        <p class="mt-8 max-w-2xl text-[15px] leading-[2] text-stone" data-reveal>
+          我们不做符号的堆砌，而以克制的设计、扎实的工程和从容的节奏，让东方审美在数字世界里自然生长。
+        </p>
+        <div class="mt-16 grid gap-10 border-t border-ink/15 pt-10 sm:grid-cols-3">
+          {
+            principles.map((principle, index) => (
+              <div data-reveal style={`--reveal-delay: ${index * 100}ms`}>
+                <span class="font-mono text-[10px] tracking-[0.25em] text-vermilion">0{index + 1}</span>
+                <div class="mt-4 flex items-baseline gap-3">
+                  <h3 class="font-display text-2xl">{principle.title}</h3>
+                  <span class="font-mono text-[9px] tracking-[0.2em] text-stone/60">{principle.en}</span>
+                </div>
+                <p class="mt-3 text-sm leading-loose text-stone">{principle.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected work -->
+  <section id="work" class="relative overflow-hidden bg-ink py-28 text-paper md:py-40">
+    <div class="paper-grid absolute inset-0 opacity-[0.05]"></div>
+    <div class="pointer-events-none absolute -left-6 top-8 select-none font-display text-[16rem] leading-none text-paper/[0.025]">
+      作
+    </div>
+
+    <div class="container-page relative">
+      <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          light
+          index="03"
+          eyebrow="SELECTED WORK"
+          title="以项目，<br />见真章。"
+          description="每一个项目，都是技术与审美的共同作答。"
+        />
+        <a
+          href="/projects"
+          class="group inline-flex shrink-0 items-center gap-3 border border-paper/20 px-5 py-3 text-xs tracking-[0.18em] text-paper/70 transition-colors hover:border-paper hover:text-paper"
+        >
+          全部案例
+          <Icon name="arrow-right" class="size-4 transition-transform duration-500 group-hover:translate-x-1" />
+        </a>
+      </div>
+
+      <div class="mt-16 grid gap-6 lg:grid-cols-12">
+        <a
+          href={`/projects/${featured.id}`}
+          class="group relative block overflow-hidden border border-paper/10 lg:col-span-7"
+          data-reveal
+        >
+          <div class="relative aspect-[4/3] overflow-hidden lg:aspect-[5/4]">
+            <CaseVisual
+              theme={featured.data.theme}
+              className="h-full w-full transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/10 to-transparent"></div>
+            <div class="absolute left-6 top-6 flex flex-wrap gap-2">
+              <span class="border border-paper/20 bg-ink/20 px-2.5 py-1 text-[10px] tracking-[0.18em] text-paper/75 backdrop-blur-sm">
+                {featured.data.category}
+              </span>
+              <span class="border border-vermilion/40 bg-vermilion px-2.5 py-1 text-[10px] tracking-[0.18em] text-paper">
+                FEATURED
+              </span>
+            </div>
+            <div class="absolute inset-x-6 bottom-6 md:inset-x-8 md:bottom-8">
+              <p class="font-mono text-[9px] tracking-[0.22em] text-gold-2">
+                {featured.data.year} · {featured.data.client}
+              </p>
+              <h3 class="mt-3 font-display text-2xl leading-snug md:text-4xl">
+                {featured.data.title}
+              </h3>
+              <p class="mt-3 max-w-xl text-sm leading-loose text-paper/55">{featured.data.summary}</p>
+              <span class="mt-6 inline-flex items-center gap-2 text-xs tracking-[0.18em] text-paper/70 transition-colors group-hover:text-gold-2">
+                阅读案例
+                <Icon name="arrow-up-right" class="size-4" />
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <div class="grid gap-6 lg:col-span-5">
+          <WorkCard
+            title={culture.data.title}
+            summary={culture.data.summary}
+            category={culture.data.category}
+            year={culture.data.year}
+            theme={culture.data.theme}
+            href={`/projects/${culture.id}`}
+            reveal
+            style="--reveal-delay: 120ms"
+          />
+          <WorkCard
+            title={finance.data.title}
+            summary={finance.data.summary}
+            category={finance.data.category}
+            year={finance.data.year}
+            theme={finance.data.theme}
+            href={`/projects/${finance.id}`}
+            reveal
+            style="--reveal-delay: 220ms"
+          />
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <WorkCard
+          title={education.data.title}
+          summary={education.data.summary}
+          category={education.data.category}
+          year={education.data.year}
+          theme={education.data.theme}
+          href={`/projects/${education.id}`}
+          reveal
+        />
+        <WorkCard
+          title={wallet.data.title}
+          summary={wallet.data.summary}
+          category={wallet.data.category}
+          year={wallet.data.year}
+          theme={wallet.data.theme}
+          href={`/projects/${wallet.id}`}
+          reveal
+          style="--reveal-delay: 120ms"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="border-b border-ink/10 py-28 md:py-36">
+    <div class="container-page">
+      <Process eyebrow="HOW WE WORK" title="五步，走完一次可靠的交付。" />
+    </div>
+  </section>
+
+  <!-- About preview -->
+  <section class="relative py-28 md:py-36">
+    <div class="container-page grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-4" data-reveal>
+        <SectionHeading
+          index="04"
+          eyebrow="ABOUT / 关于"
+          title="以文化为魂，<br />以技术为骨。"
+          description="三个章节，记录我们为什么出发、如何求索，以及与谁同行。"
+        />
+        <a
+          href="/about"
+          class="group mt-9 inline-flex items-center gap-3 text-sm tracking-[0.12em] text-ink"
+        >
+          走进九天
+          <span class="h-px w-8 bg-ink/30 transition-all duration-500 group-hover:w-12 group-hover:bg-vermilion"></span>
+        </a>
+      </div>
+
+      <div class="lg:col-span-7 lg:col-start-6">
+        <div class="border-t border-ink/15">
+          {
+            chapters.map((chapter) => (
+              <a
+                href={`/about#${chapter.key}`}
+                class="group grid gap-4 border-b border-ink/10 py-7 sm:grid-cols-12"
+                data-reveal
+              >
+                <span class="font-display text-3xl leading-none text-ink/20 transition-colors duration-500 group-hover:text-vermilion/50 sm:col-span-1">
+                  {chapter.char}
+                </span>
+                <div class="sm:col-span-7">
+                  <h3 class="font-display text-2xl tracking-wide">{chapter.title}</h3>
+                  <p class="mt-2 text-sm leading-loose text-stone">{chapter.desc}</p>
+                </div>
+                <span class="hidden sm:col-span-4 sm:flex sm:justify-end">
+                  <span class="flex size-9 items-center justify-center border border-ink/15 text-ink/40 transition-all duration-500 group-hover:border-vermilion group-hover:bg-vermilion group-hover:text-paper">
+                    <Icon name="arrow-up-right" class="size-4" />
+                  </span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+
+
