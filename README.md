@@ -104,6 +104,31 @@ readingTime: 6 分钟
 
 ## 部署
 
-项目为纯静态输出，构建后可将 `dist/` 部署到任意静态托管平台。部署前请把 `astro.config.mjs` 中的 `site` 改为正式域名，以便 sitemap 与 canonical 正确生成。
+项目为纯静态输出（构建产物在 `dist/`），仓库已内置 Cloudflare Workers 静态资源配置 `wrangler.jsonc`。
+
+### Cloudflare Workers
+
+1. 在 Cloudflare 控制台创建 Worker，名称与 `wrangler.jsonc` 中的 `name`（默认 `jiutian-huazhang`）保持一致。
+2. 在该 Worker 的 **Settings → Build** 中连接 Git 仓库，构建配置：
+   - 构建命令：`npm run build`
+   - 部署命令：`npx wrangler deploy`
+3. 推送代码后自动构建并部署。
+
+`wrangler.jsonc` 声明了 `assets.directory: ./dist`，404 由 `dist/404.html` 承接；`public/_headers` 提供基础安全响应头与 `_astro/` 长缓存。
+
+本地验证部署：
+
+```bash
+npm run build
+npx wrangler@latest deploy
+```
+
+> 若控制台中的 Worker 名称与 `wrangler.jsonc` 不一致，请修改 `name` 字段；也可在部署命令中显式指定：`npx wrangler deploy --name <你的 Worker 名称>`。
+
+### 其他静态托管
+
+构建后将 `dist/` 上传至任意静态托管平台（Nginx、OSS、Vercel、Netlify 等）即可，无需 Worker 运行时。
+
+> 部署前请确认 `astro.config.mjs` 中的 `site` 为正式域名，以便 sitemap 与 canonical 正确生成。
 
 网站为纯静态展示站点，不设在线表单与后台。合作洽谈请通过邮箱 jiutianhuazhang@163.com 或微信 jiutianhuazhang 联系。
